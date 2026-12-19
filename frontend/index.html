@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RWAToken — Investor Dashboard (Demo)</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#0b0e14; color:#e6e6e6; margin:0; padding:24px; }
+  .card { max-width:620px; margin:0 auto; background:#141926; border:1px solid #232a3d; border-radius:14px; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:15px; margin:22px 0 4px; color:#e6e6e6; }
+  p.sub { color:#9aa4b2; margin:0 0 18px; font-size:14px; }
+  label { display:block; font-size:13px; color:#9aa4b2; margin:14px 0 6px; }
+  input { width:100%; box-sizing:border-box; padding:10px; border-radius:8px; border:1px solid #2b3448; background:#0b0e14; color:#e6e6e6; }
+  button { margin-top:12px; width:100%; padding:11px; border:0; border-radius:8px; background:#f97316; color:#111; font-weight:700; cursor:pointer; }
+  button.secondary { background:#232a3d; color:#e6e6e6; }
+  button.small { width:auto; margin-top:0; padding:7px 14px; font-size:13px; }
+  .row { display:flex; gap:10px; } .row button { flex:1; }
+  .stat { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid #1d2436; font-size:14px; }
+  .stat span { color:#9aa4b2; } .stat b { text-align:right; word-break:break-all; }
+  .dist { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid #1d2436; font-size:14px; }
+  .ok { color:#4ade80; } .no { color:#f87171; }
+  #ownerPanel { display:none; }
+  #status { margin-top:14px; font-size:13px; color:#9aa4b2; white-space:pre-wrap; word-break:break-word; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>RWA Token — Investor Dashboard</h1>
+  <p class="sub">Fractional shares of a registered real-world asset: view the asset, check your shares and allowlist status, transfer shares to another approved investor, and claim your pro-rata dividends. Built on the RWA Tokenization Suite (AssetRegistry + RWAToken + DividendDistributor).</p>
+
+  <button id="connect">Connect MetaMask</button>
+  <div id="account" style="font-size:13px;color:#9aa4b2;margin-top:8px;">Not connected</div>
+
+  <label>AssetRegistry contract address</label>
+  <input id="registryAddr" placeholder="0x...">
+  <label>RWAToken contract address</label>
+  <input id="tokenAddr" placeholder="0x...">
+  <label>DividendDistributor contract address</label>
+  <input id="distAddr" placeholder="0x...">
+  <button class="secondary" id="refresh">Load / refresh dashboard</button>
+
+  <h2>Registered asset</h2>
+  <div class="stat"><span>Asset name</span><b id="assetName">—</b></div>
+  <div class="stat"><span>Identifier (deed / parcel / serial)</span><b id="assetId">—</b></div>
+  <div class="stat"><span>Valuation (smallest currency unit, e.g. cents)</span><b id="assetVal">—</b></div>
+  <div class="stat"><span>Document hash</span><b id="assetDoc">—</b></div>
+  <div class="stat"><span>Active</span><b id="assetActive">—</b></div>
+  <div class="stat"><span>Registered</span><b id="assetReg">—</b></div>
+
+  <h2>Your position</h2>
+  <div class="stat"><span>Share balance</span><b id="shareBal">—</b></div>
+  <div class="stat"><span>Total shares issued / cap</span><b id="supply">—</b></div>
+  <div class="stat"><span>Allowlist status</span><b id="allowStatus">—</b></div>
+  <div class="stat"><span>Total claimable dividends</span><b id="totalClaimable">—</b></div>
+
+  <h2>Transfer shares</h2>
+  <p class="sub" style="margin-bottom:0;">Compliance rule: BOTH you and the recipient must be allowlisted, or the transfer reverts on-chain. The allowlist is a technical control, not legal compliance.</p>
+  <label>Recipient address (must be allowlisted)</label>
+  <input id="transferTo" placeholder="0x...">
+  <label>Amount of shares</label>
+  <input id="transferAmt" type="number" min="0" step="any" placeholder="e.g. 25">
+  <button id="transfer">Transfer shares</button>
+
+  <h2>Dividends</h2>
+  <div id="distList"><p class="sub" style="margin:0;">No distributions loaded yet.</p></div>
+
+  <div id="ownerPanel">
+    <h2>Owner — allowlist controls</h2>
+    <p class="sub" style="margin-bottom:0;">You are the RWAToken owner. Approving an address lets it hold and receive shares; removing one freezes its shares until re-approved.</p>
+    <label>Investor address</label>
+    <input id="allowAddr" placeholder="0x...">
+    <div class="row">
+      <button id="allowAdd">Approve (add to allowlist)</button>
+      <button class="secondary" id="allowRemove">Remove from allowlist</button>
+    </div>
+  </div>
+
+  <div id="status">Demo front-end for a testnet deployment. Deploy the suite (Remix, Sepolia / BNB Testnet / Base Sepolia), paste the three addresses, connect, and load. No real funds — testnet only. A document hash on-chain records a claim about an asset; it does not prove legal title off-chain.</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

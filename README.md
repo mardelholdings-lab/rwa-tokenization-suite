@@ -51,6 +51,30 @@ Typical deployment flow:
 4. Allowlist verified investors (`setAllowlisted`), mint their shares.
 5. Deposit revenue (`depositETH` / `depositERC20`); holders claim.
 
+## Demo front-end (`frontend/`)
+
+An investor dashboard for the suite: MetaMask connect, live asset and
+position view, compliant share transfers, and dividend claiming. Static
+HTML + ethers v6 — open `frontend/index.html`, deploy the three contracts
+on a testnet (Sepolia / BNB Testnet / Base Sepolia), paste the addresses,
+connect, and load.
+
+- **Registered asset** — name, identifier, valuation, document hash,
+  active flag and registration record, read from `AssetRegistry` using the
+  asset id the `RWAToken` is linked to.
+- **Your position** — share balance, issued supply vs. the share cap, and
+  your **allowlist status** (a non-allowlisted address's shares are frozen).
+- **Transfer shares** — to another investor; the UI pre-checks the on-chain
+  compliance rule (both sides must be allowlisted) before sending.
+- **Dividends** — every distribution is listed with the exact amount you
+  can claim from it (ETH or ERC-20 pools), each with its own Claim button,
+  plus your total claimable across distributions.
+- **Owner panel** — if the connected wallet owns the `RWAToken`, allowlist
+  approve/remove controls appear.
+
+Demo only, testnet only. The allowlist is a **technical control, not legal
+compliance** — see the securities-law note below.
+
 ## Tests
 
 **53/53 checks pass** — see [TEST-REPORT.md](TEST-REPORT.md). Coverage
@@ -84,4 +108,5 @@ prevention. Functional tests — **not** a security audit.
 - [x] Compile clean, solc 0.8.20
 - [x] Tested Dec 19, 2026 — 53/53 pass
 - [x] Published to GitHub Dec 19, 2026
+- [x] Demo investor-dashboard front-end added Dec 19, 2026
 - [ ] Testnet deployment — owner's wallet step
