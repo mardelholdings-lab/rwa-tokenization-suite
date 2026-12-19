@@ -1,0 +1,1 @@
+{"description":"RWA tokenization suite: asset registry + compliance (allowlist) fractional token + pro-rata dividend distributor, Solidity ^0.8.20","devDependencies":{"ethers":"^6.13.0","ganache":"^7.9.2","solc":"0.8.20"},"name":"rwa-tokenization-suite","private":true,"scripts":{"test":"node test/run-tests.js"},"version":"1.0.0"}
